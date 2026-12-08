@@ -46,7 +46,7 @@ describe('buildMeterdataRequest', () => {
 
 const hasCredentials = !!process.env.NETZ_OOE_USERNAME && !!process.env.NETZ_OOE_PASSWORD
 
-describe.skipIf(!hasCredentials)('integration', () => {
+describe.skipIf(!hasCredentials)('integration', { timeout: 60_000 }, () => { // getDashboardView makes one slow (~3s) call per metering point
   const client = new NetzOoeApiClient({
     j_username: process.env.NETZ_OOE_USERNAME!,
     j_password: process.env.NETZ_OOE_PASSWORD!,

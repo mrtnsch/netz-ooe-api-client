@@ -12,7 +12,8 @@
     "declarationDir": "dist",
     "strict": true,
     "resolveJsonModule": true,
-    "ignoreDeprecations": "6.0"
+    "ignoreDeprecations": "6.0",
+    "types": ["node"]
   },
   "lib": "es2015",
   "include": ["src/**/*.ts"],

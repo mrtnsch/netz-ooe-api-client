@@ -24,6 +24,7 @@ export type MeterData = {
   sum: MeterValueSummary
 }
 
+/** Field names predate the Keycloak login (Dec 2026); the username is now the account's email address. */
 export type Credentials = {
   j_username: string
   j_password: string
@@ -40,8 +41,8 @@ export interface Address {
 export interface Entity {
   type: string
   address: Address
-  landline: Record<string, never>
-  mobile: Record<string, never>
+  landline: Record<string, string>
+  mobile: Record<string, string>
   firstname: string
   lastname: string
   salutation: string
@@ -81,11 +82,56 @@ export interface BusinessPartner {
   email: string
 }
 
+/** One metering point as listed by the dashboard since the Dec 2026 portal migration. */
+export interface PodListEntry {
+  pod: string
+  partnerId: string
+  address: Address
+  podDescription: string
+  moveinDate: string
+  moveoutDate: string
+  generation: boolean
+  branch: string
+  podActive: boolean
+  scaletype: string
+  premiseId: string
+  activeContractId: string
+}
+
+export interface PodContract {
+  contractNumber: string
+  active: boolean
+  moveinDate: string
+  moveoutDate: string
+  pod: string
+  contractAccount: {
+    contractAccountNumber: string
+    active: boolean
+  }
+}
+
+/** Subset of `dashboard/podDetail/{pod}`; the endpoint returns much more. */
+export interface PodDetail {
+  meterPointAdministrationNumber: string
+  businessPartnerNumber: string
+  description: string
+  active: boolean
+  scaleType: string
+  generation: boolean
+  branch: string
+  address: Address
+  suppGranularity: string
+  meterRdGranularity: string
+  contracts: PodContract[]
+}
+
 export interface BusinessPartnerOverview {
   businessPartners: BusinessPartner[]
-  contractAccounts: ContractAccount[]
-  totalNumberOfContractAccounts: number
+  podList: PodListEntry[]
+  totalNumberOfPods: number
   displaySearch: boolean
+  /** Not returned by the API anymore; rebuilt from `podList` + pod details for backwards compatibility. */
+  contractAccounts: ContractAccount[]
 }
 
 export type Timerange = {
