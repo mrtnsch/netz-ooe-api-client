@@ -3,6 +3,8 @@ export type NetzOoeErrorOptions = { cause?: unknown }
 
 export class NetzOoeApiError extends Error {
   readonly code: string
+  // Error.cause is only typed from lib es2022; `declare` so it doesn't clobber what super() sets.
+  declare readonly cause?: unknown
 
   constructor(code: string, message: string, options?: NetzOoeErrorOptions) {
     super(message, options)
