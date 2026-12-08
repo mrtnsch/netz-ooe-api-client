@@ -58,9 +58,14 @@ export function toSafeCause(error: unknown): Error {
       url = parsed.origin + parsed.pathname // query strings carry session codes
     } catch {}
     const status = error.response?.status
-    return new NetzOoeHttpError(`${method} ${url} failed: ${status ?? error.code ?? error.message}`, status)
+    return new NetzOoeHttpError(
+      `${method} ${url} failed: ${status ?? error.code ?? error.message}`,
+      status,
+    )
   }
-  return error instanceof Error ? new Error(error.message) : new Error(String(error))
+  return error instanceof Error
+    ? new Error(error.message)
+    : new Error(String(error))
 }
 
 type AxiosLikeError = {
@@ -72,5 +77,9 @@ type AxiosLikeError = {
 }
 
 function isAxiosLikeError(error: unknown): error is AxiosLikeError {
-  return typeof error === 'object' && error !== null && (error as AxiosLikeError).isAxiosError === true
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    (error as AxiosLikeError).isAxiosError === true
+  )
 }

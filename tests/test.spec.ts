@@ -5,17 +5,24 @@ describe('generateDateRange', () => {
   const client = new NetzOoeApiClient({ j_username: '', j_password: '' })
 
   it('returns correct number of days', () => {
-    expect(client.generateDateRange(new Date('2024-01-01'), new Date('2024-01-03'))).toHaveLength(3)
+    expect(
+      client.generateDateRange(new Date('2024-01-01'), new Date('2024-01-03')),
+    ).toHaveLength(3)
   })
 
   it('returns correct dates', () => {
-    const range = client.generateDateRange(new Date('2024-01-01'), new Date('2024-01-03'))
+    const range = client.generateDateRange(
+      new Date('2024-01-01'),
+      new Date('2024-01-03'),
+    )
     expect(range[0]).toBe('2024-01-01')
     expect(range[2]).toBe('2024-01-03')
   })
 
   it('handles single-day range', () => {
-    expect(client.generateDateRange(new Date('2024-06-15'), new Date('2024-06-15'))).toHaveLength(1)
+    expect(
+      client.generateDateRange(new Date('2024-06-15'), new Date('2024-06-15')),
+    ).toHaveLength(1)
   })
 })
 
@@ -28,7 +35,12 @@ describe('buildMeterdataRequest', () => {
   })
 
   it('respects custom dimension', () => {
-    const req = client.buildMeterdataRequest('2024-01-01', 'ACC123', 'MP456', 'REACTIVE')
+    const req = client.buildMeterdataRequest(
+      '2024-01-01',
+      'ACC123',
+      'MP456',
+      'REACTIVE',
+    )
     expect(req.dimension).toBe('REACTIVE')
   })
 
@@ -44,9 +56,11 @@ describe('buildMeterdataRequest', () => {
   })
 })
 
-const hasCredentials = !!process.env.NETZ_OOE_USERNAME && !!process.env.NETZ_OOE_PASSWORD
+const hasCredentials =
+  !!process.env.NETZ_OOE_USERNAME && !!process.env.NETZ_OOE_PASSWORD
 
-describe.skipIf(!hasCredentials)('integration', { timeout: 60_000 }, () => { // getDashboardView makes one slow (~3s) call per metering point
+describe.skipIf(!hasCredentials)('integration', { timeout: 60_000 }, () => {
+  // getDashboardView makes one slow (~3s) call per metering point
   const client = new NetzOoeApiClient({
     j_username: process.env.NETZ_OOE_USERNAME!,
     j_password: process.env.NETZ_OOE_PASSWORD!,
@@ -76,7 +90,11 @@ describe.skipIf(!hasCredentials)('integration', { timeout: 60_000 }, () => { // 
     const dateStr = yesterday.toISOString().slice(0, 10)
 
     const meterData = await client.getMeterData(
-      client.buildMeterdataRequest(dateStr, account.contractAccountNumber, meterPoint)
+      client.buildMeterdataRequest(
+        dateStr,
+        account.contractAccountNumber,
+        meterPoint,
+      ),
     )
 
     expect(meterData.meterPointAdministrationNumber).toBe(meterPoint)
